@@ -1,7 +1,6 @@
 package com.glisco.numismaticoverhaul.block.pawn;
 
 import com.glisco.numismaticoverhaul.currency.CurrencyHelper;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Player;
@@ -10,6 +9,7 @@ import net.minecraft.world.item.trading.Merchant;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
@@ -46,12 +46,12 @@ public class PawnShopMerchant implements Merchant {
     }
 
     @Override
-    public MerchantOffers getOffers() {
+    public @NonNull MerchantOffers getOffers() {
         return this.offers;
     }
 
     @Override
-    public void overrideOffers(MerchantOffers offers) {
+    public void overrideOffers(@NonNull MerchantOffers offers) {
         this.offers = offers;
     }
 
@@ -61,19 +61,20 @@ public class PawnShopMerchant implements Merchant {
         if (!this.inexhaustible) {
             PawnShopOffer.add(this.shop, offer.getCostA());
             this.shop.removeCurrency(CurrencyHelper.getValue(List.of(offer.getResult())));
-            this.updateTrades();
-            if (this.customer instanceof ServerPlayer serverPlayer) {
-                serverPlayer.sendMerchantOffers(
-                        serverPlayer.containerMenu.containerId,
-                        this.offers,
-                        0, 0, false, false
-                );
+            List<PawnShopOffer> shopOffers = this.shop.getOffers();
+            for (int i = 0; i < this.offers.size() && i < shopOffers.size(); i++) {
+                MerchantOffer fresh = shopOffers.get(i).toMerchantOffer(this.shop, false);
+                MerchantOffer existing = this.offers.get(i);
+                while (existing.getUses() < existing.getMaxUses() && fresh.getMaxUses() <= 0) {
+                    existing.increaseUses();
+                }
             }
+            this.shop.setChanged();
         }
     }
 
     @Override
-    public void notifyTradeUpdated(ItemStack stack) {}
+    public void notifyTradeUpdated(@NonNull ItemStack stack) {}
 
     @Override
     public int getVillagerXp() {
@@ -89,7 +90,7 @@ public class PawnShopMerchant implements Merchant {
     }
 
     @Override
-    public SoundEvent getNotifyTradeSound() {
+    public @NonNull SoundEvent getNotifyTradeSound() {
         return SoundEvents.VILLAGER_YES;
     }
 
@@ -99,7 +100,7 @@ public class PawnShopMerchant implements Merchant {
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    public boolean stillValid(@NonNull Player player) {
         return this.shop != null
                 && this.shop.getLevel() != null
                 && this.shop.getLevel().getBlockEntity(this.shop.getBlockPos()) == this.shop

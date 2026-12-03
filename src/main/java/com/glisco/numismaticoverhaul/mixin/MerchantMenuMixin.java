@@ -48,6 +48,7 @@ public abstract class MerchantMenuMixin {
         if (!costB.isEmpty()) {
             numismatic$autofillSlot(menu, 1, costB, player);
         }
+        menu.broadcastChanges();
     }
 
     @Unique
