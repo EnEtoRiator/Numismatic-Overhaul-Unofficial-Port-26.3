@@ -1,5 +1,6 @@
 package com.glisco.numismaticoverhaul.component;
 
+import com.glisco.numismaticoverhaul.currency.Currency;
 import com.glisco.numismaticoverhaul.currency.CurrencyResolver;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -24,6 +25,26 @@ public record MoneyBagComponent(long bronze, long silver, long gold) {
             ByteBufCodecs.VAR_LONG, MoneyBagComponent::gold,
             MoneyBagComponent::new
     );
+
+    public MoneyBagComponent {
+        long safeBronze = Math.max(0L, bronze);
+        long safeSilver = Math.max(0L, silver);
+        long safeGold = Math.max(0L, gold);
+
+        long silverPerGold = Currency.GOLD_VALUE / Currency.SILVER_VALUE;
+        if (safeBronze >= Currency.SILVER_VALUE || safeSilver >= silverPerGold) {
+            long[] normalized = CurrencyResolver.splitValues(
+                    CurrencyResolver.combineValues(safeBronze, safeSilver, safeGold)
+            );
+            safeBronze = normalized[0];
+            safeSilver = normalized[1];
+            safeGold = normalized[2];
+        }
+
+        bronze = safeBronze;
+        silver = safeSilver;
+        gold = safeGold;
+    }
 
     public static MoneyBagComponent of(long[] values) {
         return new MoneyBagComponent(values[0], values[1], values[2]);

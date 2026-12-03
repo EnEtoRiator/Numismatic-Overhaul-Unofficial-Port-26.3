@@ -75,10 +75,14 @@ public record ShopOffer(ItemStack sell, long price) {
 
     public static int remove(List<ItemStack> stacks, ItemStack removeStack) {
         int toRemove = removeStack.getCount();
-        for (ItemStack stack : stacks) {
+        for (int i = 0; i < stacks.size(); i++) {
+            ItemStack stack = stacks.get(i);
             if (!ItemStack.isSameItemSameComponents(stack, removeStack)) continue;
             int removed = Math.min(stack.getCount(), toRemove);
             stack.shrink(removed);
+            if (stack.isEmpty()) {
+                stacks.set(i, ItemStack.EMPTY);
+            }
             toRemove -= removed;
             if (toRemove <= 0) break;
         }

@@ -5,32 +5,32 @@
     "normalize": false,
     "fallback": {
       "type": "minecraft:model",
-      "model": "numismatic_overhaul:item/gold_coin"
+      "model": "numismatic_overhaul:item/gold_coin_0"
     },
     "entries": [
       {
-        "threshold": 9,
+        "threshold": 1,
         "model": {
           "type": "minecraft:model",
           "model": "numismatic_overhaul:item/gold_coin_0"
         }
       },
       {
-        "threshold": 27,
+        "threshold": 12,
         "model": {
           "type": "minecraft:model",
           "model": "numismatic_overhaul:item/gold_coin_1"
         }
       },
       {
-        "threshold": 45,
+        "threshold": 36,
         "model": {
           "type": "minecraft:model",
           "model": "numismatic_overhaul:item/gold_coin_2"
         }
       },
       {
-        "threshold": 63,
+        "threshold": 64,
         "model": {
           "type": "minecraft:model",
           "model": "numismatic_overhaul:item/gold_coin_3"

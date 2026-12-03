@@ -59,7 +59,7 @@ public record PawnShopOffer(ItemStack buy, long price) {
 
     public MerchantOffer toMerchantOffer(PawnShopBlockEntity shop, boolean inexhaustible) {
         int maxUses = inexhaustible ? Integer.MAX_VALUE : (int) (shop.getStoredCurrency() / this.price);
-        if (!inexhaustible && !shop.getItems().contains(ItemStack.EMPTY)) {
+        if (!inexhaustible && shop.getItems().stream().noneMatch(ItemStack::isEmpty)) {
             maxUses = 0;
         }
 

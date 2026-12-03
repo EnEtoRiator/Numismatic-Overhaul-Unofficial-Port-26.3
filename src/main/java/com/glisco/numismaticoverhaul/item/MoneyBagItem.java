@@ -26,31 +26,36 @@ import java.util.Optional;
 public class MoneyBagItem extends Item implements CurrencyItem {
 
     public MoneyBagItem(Properties properties) {
-        super(properties.stacksTo(1).component(ModComponents.MONEY_BAG, MoneyBagComponent.EMPTY));
+        super(properties
+                .stacksTo(1)
+                .component(ModComponents.MONEY_BAG, MoneyBagComponent.EMPTY)
+        );
     }
 
     public static ItemStack create(ItemStack first, ItemStack second) {
-        ItemStack bag = new ItemStack(ModItems.MONEY_BAG);
+        MoneyBagComponent combined = MoneyBagComponent.EMPTY;
         if (first.has(ModComponents.MONEY_BAG) && second.has(ModComponents.MONEY_BAG)) {
-            bag.set(ModComponents.MONEY_BAG, MoneyBagComponent.combine(first, second));
+            combined = MoneyBagComponent.combine(first, second);
         } else if (first.getItem() instanceof CurrencyItem c1 && second.getItem() instanceof CurrencyItem c2) {
-            bag.set(ModComponents.MONEY_BAG, MoneyBagComponent.combine(
+            combined = MoneyBagComponent.combine(
                     c1.getCombinedValue(first),
                     c2.getCombinedValue(second)
-            ));
+            );
         }
-        return bag;
+        return withComponent(combined);
     }
 
     public static ItemStack fromValues(long[] values) {
-        ItemStack bag = new ItemStack(ModItems.MONEY_BAG);
-        bag.set(ModComponents.MONEY_BAG, MoneyBagComponent.of(values));
-        return bag;
+        return withComponent(MoneyBagComponent.of(values));
     }
 
     public static ItemStack fromRawValue(long value) {
+        return withComponent(MoneyBagComponent.of(value));
+    }
+
+    private static ItemStack withComponent(MoneyBagComponent comp) {
         ItemStack bag = new ItemStack(ModItems.MONEY_BAG);
-        bag.set(ModComponents.MONEY_BAG, MoneyBagComponent.of(value));
+        bag.set(ModComponents.MONEY_BAG, comp);
         return bag;
     }
 

@@ -1,0 +1,33 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "numismatic_overhaul:money_bag_tier",
+    "cases": [
+      {
+        "when": "gold",
+        "model": {
+          "type": "minecraft:model",
+          "model": "numismatic_overhaul:item/money_bag_2"
+        }
+      },
+      {
+        "when": "silver",
+        "model": {
+          "type": "minecraft:model",
+          "model": "numismatic_overhaul:item/money_bag_1"
+        }
+      },
+      {
+        "when": "bronze",
+        "model": {
+          "type": "minecraft:model",
+          "model": "numismatic_overhaul:item/money_bag_0"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "numismatic_overhaul:item/money_bag"
+    }
+  }
+}
